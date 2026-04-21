@@ -1,0 +1,384 @@
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* El cursor personalizado maneja la visibilidad */
+@media (pointer: fine) {
+  * {
+    cursor: default;
+  }
+}
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 216 28% 7%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 216 28% 7%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 216 28% 7%;
+
+    --primary: 214 100% 30%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 214 20% 94%;
+    --secondary-foreground: 215 55% 32%;
+
+    --muted: 214 20% 96%;
+    --muted-foreground: 215 16% 47%;
+
+    --accent: 214 100% 30%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 214 20% 90%;
+    --input: 214 20% 88%;
+    --ring: 214 100% 30%;
+
+    --radius: 0.5rem;
+
+    /* Custom tokens */
+    --navy: 214 90% 28%;
+    --navy-light: 214 75% 40%;
+    --navy-dark: 216 55% 12%;
+    --steel: 215 16% 50%;
+    --surface: 214 20% 97%;
+    --blue-accent: 214 100% 50%;
+  }
+
+  .dark {
+    --background: 216 55% 8%;
+    --foreground: 0 0% 95%;
+    --card: 215 45% 22%;
+    --card-foreground: 0 0% 95%;
+    --popover: 215 45% 22%;
+    --popover-foreground: 0 0% 95%;
+    --primary: 0 0% 100%;
+    --primary-foreground: 215 45% 22%;
+    --secondary: 215 40% 30%;
+    --secondary-foreground: 0 0% 95%;
+    --muted: 215 40% 30%;
+    --muted-foreground: 215 16% 65%;
+    --accent: 215 40% 30%;
+    --accent-foreground: 0 0% 95%;
+    --destructive: 0 63% 31%;
+    --destructive-foreground: 0 0% 95%;
+    --border: 215 40% 30%;
+    --input: 215 40% 30%;
+    --ring: 215 16% 65%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-body antialiased;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-heading;
+  }
+
+  /* Custom scrollbar */
+  ::-webkit-scrollbar {
+    width: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: hsl(var(--navy-dark));
+  }
+  ::-webkit-scrollbar-thumb {
+    background: hsl(var(--navy-light));
+    border-radius: 3px;
+  }
+}
+
+@layer components {
+  .section-padding {
+    @apply py-24 md:py-32 px-4 md:px-8;
+  }
+
+  /* Premium button with sweep effect */
+  .btn-premium {
+    @apply relative overflow-hidden font-medium px-8 py-3.5 z-10 inline-flex items-center gap-2 cursor-pointer text-sm uppercase tracking-[0.15em] transition-all duration-500;
+    color: hsl(var(--primary-foreground));
+    background: hsl(var(--navy));
+    border: none;
+  }
+
+  .btn-premium::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    background: hsl(var(--blue-accent));
+    transition: left 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .btn-premium:hover::before {
+    left: 0;
+  }
+
+  /* Outline button */
+  .btn-outline-premium {
+    @apply relative overflow-hidden font-medium px-8 py-3.5 z-10 inline-flex items-center gap-2 cursor-pointer text-sm uppercase tracking-[0.15em] transition-all duration-500;
+    color: hsl(var(--navy));
+    border: 1.5px solid hsl(var(--navy));
+    background: transparent;
+  }
+
+  .btn-outline-premium::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    background: hsl(var(--navy));
+    transition: left 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .btn-outline-premium:hover {
+    color: hsl(var(--primary-foreground));
+  }
+
+  .btn-outline-premium:hover::before {
+    left: 0;
+  }
+
+  /* White outline variant */
+  .btn-outline-white {
+    @apply relative overflow-hidden font-medium px-8 py-3.5 z-10 inline-flex items-center gap-2 cursor-pointer text-sm uppercase tracking-[0.15em] transition-all duration-500;
+    color: hsl(var(--primary-foreground));
+    border: 1.5px solid hsl(var(--primary-foreground) / 0.6);
+    background: transparent;
+  }
+
+  .btn-outline-white::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    background: hsl(var(--primary-foreground));
+    transition: left 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .btn-outline-white:hover {
+    color: hsl(var(--navy));
+  }
+
+  .btn-outline-white:hover::before {
+    left: 0;
+  }
+
+  /* Keep legacy bubble buttons for compatibility */
+  .btn-bubble {
+    @apply relative overflow-hidden font-medium px-8 py-3 z-10 inline-block cursor-pointer;
+    color: hsl(var(--navy));
+    border: 2px solid hsl(var(--navy));
+    border-radius: 0;
+    transition: color 0.4s ease;
+  }
+
+  .btn-bubble::before {
+    content: '';
+    position: absolute;
+    width: 200%;
+    height: 200%;
+    border-radius: 50%;
+    z-index: -1;
+    background: hsl(var(--navy));
+    top: 100%;
+    left: 100%;
+    transition: 0.4s all ease;
+  }
+
+  .btn-bubble:hover {
+    color: hsl(var(--primary-foreground));
+  }
+
+  .btn-bubble:hover::before {
+    top: -50%;
+    left: -50%;
+  }
+
+  .btn-bubble-white {
+    @apply relative overflow-hidden font-medium px-8 py-3 z-10 inline-block cursor-pointer;
+    color: hsl(var(--primary-foreground));
+    border: 2px solid hsl(var(--primary-foreground));
+    border-radius: 0;
+    transition: color 0.4s ease;
+  }
+
+  .btn-bubble-white::before {
+    content: '';
+    position: absolute;
+    width: 200%;
+    height: 200%;
+    border-radius: 50%;
+    z-index: -1;
+    background: hsl(var(--primary-foreground));
+    top: 100%;
+    left: 100%;
+    transition: 0.4s all ease;
+  }
+
+  .btn-bubble-white:hover {
+    color: hsl(var(--navy));
+  }
+
+  .btn-bubble-white:hover::before {
+    top: -50%;
+    left: -50%;
+  }
+
+  /* Footer social icons */
+  .footer-social-icon {
+    @apply relative overflow-hidden inline-flex items-center justify-center z-10 cursor-pointer transition-all duration-500;
+    width: 40px;
+    height: 40px;
+    color: hsl(var(--primary-foreground) / 0.5);
+    border: 1px solid hsl(var(--primary-foreground) / 0.15);
+  }
+
+  .footer-social-icon::before {
+    content: '';
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    background: hsl(var(--primary-foreground));
+    top: 100%;
+    left: 0;
+    transition: top 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .footer-social-icon:hover {
+    color: hsl(var(--navy));
+    border-color: hsl(var(--primary-foreground));
+  }
+
+  .footer-social-icon:hover::before {
+    top: 0;
+  }
+
+  /* Glow line accent */
+  .glow-line {
+    @apply h-[2px] bg-gradient-to-r from-transparent via-[hsl(var(--blue-accent))] to-transparent;
+  }
+
+  /* Scrollbar hide for horizontal scroll */
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+@layer utilities {
+  .text-navy {
+    color: hsl(var(--navy));
+  }
+
+  .bg-navy {
+    background-color: hsl(var(--navy));
+  }
+
+  .bg-navy-light {
+    background-color: hsl(var(--navy-light));
+  }
+
+  .bg-navy-dark {
+    background-color: hsl(var(--navy-dark));
+  }
+
+  .border-navy {
+    border-color: hsl(var(--navy));
+  }
+
+  .text-steel {
+    color: hsl(var(--steel));
+  }
+
+  .bg-surface {
+    background-color: hsl(var(--surface));
+  }
+}
+
+/* ================= MARQUEE ANIMATION ================= */
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  animation: marquee 25s linear infinite;
+}
+
+.animate-marquee-reverse {
+  animation: marquee 25s linear infinite reverse;
+}
+
+.will-change-transform {
+  will-change: transform;
+}
+
+/* Tus animaciones flotantes existentes */
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  25% {
+    transform: translateY(-15px) rotate(3deg);
+  }
+  50% {
+    transform: translateY(-8px) rotate(-2deg);
+  }
+  75% {
+    transform: translateY(-12px) rotate(2deg);
+  }
+}
+
+@keyframes float-delay {
+  0%, 100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  25% {
+    transform: translateY(-12px) rotate(-2deg);
+  }
+  50% {
+    transform: translateY(-20px) rotate(4deg);
+  }
+  75% {
+    transform: translateY(-5px) rotate(-3deg);
+  }
+}
+
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
+
+.animate-float-delay {
+  animation: float-delay 8s ease-in-out 2s infinite;
+}
